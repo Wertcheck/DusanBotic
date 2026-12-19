@@ -79,7 +79,7 @@ ${file === '404.html' ? `<base href="${SITE_URL}/">` : ''}
 <link rel="stylesheet" href="style.css">
 ${ld}
 </head>
-<body>
+<body${meta.nobar ? ' class="no-bar"' : ''}>
 <a class="skip-link" href="#main">Zum Inhalt springen</a>
 <header class="site-header" id="siteHeader">
   <div class="wrap header-inner">
@@ -125,10 +125,10 @@ ${body}
   </div>
   <div class="wrap footer-bottom"><span>© <span id="year">2026</span> Physiotherapie Praxis Dusan Botic</span><span>Keine Cookies · kein Tracking</span></div>
 </footer>
-<div class="mobile-bar" role="group" aria-label="Schnellkontakt">
+${meta.nobar ? '' : `<div class="mobile-bar" role="group" aria-label="Schnellkontakt">
   <a class="mb-call" href="tel:${BUSINESS.phoneHref}">${icon.phone}<span>Anrufen</span></a>
   <a class="mb-book" href="kontakt.html#termin">${icon.cal}<span>Termin anfragen</span></a>
-</div>
+</div>`}
 <script src="script.js" defer></script>
 </body>
 </html>

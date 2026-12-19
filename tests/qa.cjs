@@ -33,6 +33,9 @@ const ratio = (a, b) => { const [l1, l2] = [lum(a), lum(b)].sort((x, y) => y - x
     const miss = hrefs.filter((x) => !fs.existsSync(path.join(DIST, x)));
     ok(`08 ${f}: interne Links gültig`, miss.length === 0, miss.join(','));
   }
+  const all = pages.map((f) => fs.readFileSync(path.join(DIST, f), 'utf8')).join('\n');
+  ok('08 Keine Platzhalter außer USt-ID-Hinweis (todo-Marker ≤ 1)', (all.match(/class="todo"/g) || []).length <= 1, (all.match(/class="todo"/g) || []).length + ' Marker');
+  ok('08 Keine localhost-URLs im Build (SITE_URL korrekt)', !/localhost/.test(all + fs.readFileSync(path.join(DIST, 'sitemap.xml'), 'utf8')), process.env.SITE_URL || 'default');
   const dsz = (n) => fs.statSync(path.join(DIST, n)).size;
   const critical = dsz('index.html') + dsz('style.css') + dsz('script.js') + dsz('assets/fonts/manrope-latin-wght-normal.woff2') + dsz('assets/fonts/instrument-serif-latin-400-normal.woff2');
   ok('08 Kritisches Gewicht Startseite < 150 KB', critical < 150000, Math.round(critical / 1024) + ' KB (HTML+CSS+JS+2 Fonts)');
@@ -51,7 +54,7 @@ const ratio = (a, b) => { const [l1, l2] = [lum(a), lum(b)].sort((x, y) => y - x
   await ctx.close();
 
   // Kontrast (alle sichtbaren Textknoten) – Desktop
-  for (const f of ['index.html', 'leistungen.html', 'kontakt.html', 'karriere.html', 'praxis.html']) {
+  for (const f of pages) {
     const c = await b.newContext({ viewport: { width: 1280, height: 800 } }); const p = await c.newPage();
     await p.goto(`${BASE}/${f}`, { waitUntil: 'networkidle' });
     await p.evaluate(() => document.querySelectorAll('[data-draw],.shead').forEach((e) => e.classList.add('in')));
