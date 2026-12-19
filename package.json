@@ -1,0 +1,14 @@
+{
+  "name": "physio-praxis-botic",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Website der Physiotherapie Praxis Dusan Botic (statisch, ohne Laufzeit-Abhängigkeiten)",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "python3 -m http.server 8765 -d dist",
+    "test": "node build.mjs && node tests/qa.cjs",
+    "shots": "node tools/shots.cjs ./shots",
+    "og": "node tools/make-og.cjs"
+  }
+}

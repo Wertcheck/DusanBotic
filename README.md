@@ -1,0 +1,17 @@
+# Physiotherapie Praxis Dusan Botic – Website
+
+Statische, abhängigkeitsfreie Website (HTML/CSS/Vanilla-JS, Build per Node-Skript). Keine Cookies, kein Tracking, keine externen Schriften.
+
+```
+src/pages/*.html   Seiteninhalte (Meta als JSON-Kommentar in Zeile 1)
+src/style.css      Designsystem „Stille Linie“
+src/script.js      Navigation, Linien-Animation, Formular
+illustrations.mjs  Eigene Linien-Illustrationen (SVG)
+build.mjs          Layout (Header/Footer/Meta/JSON-LD), Sitemap, robots.txt → dist/
+tests/qa.cjs       Automatisierte QA (Meta, Kontrast, Tastatur, Mobil, Reduced Motion, Performance)
+docs/QUALITY.md    Bewertungsmatrix „$10K Checklist“
+```
+
+**Entwickeln:** `node build.mjs` · `python3 -m http.server 8765 -d dist` · `BASE=http://localhost:8765 node tests/qa.cjs`
+(QA und Screenshots benötigen `playwright`.) **Stammdaten** (Adresse, Telefon, E-Mail) stehen zentral in `build.mjs` (`BUSINESS`).
+**Deployment:** GitHub Actions → GitHub Pages (`.github/workflows/pages.yml`).

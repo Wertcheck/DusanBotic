@@ -1,0 +1,56 @@
+<!-- {"title": "Kontakt & Termin – Physiotherapie Dusan Botic, Berlin", "description": "Termin anfragen oder anrufen: Physiotherapie Praxis Dusan Botic, Markstraße 14, 13409 Berlin, Telefon 030 219 11 777. Hausbesuche in allen Berliner Bezirken."} -->
+<section class="page-head">
+  <div class="wrap">
+    <p class="label">Kontakt</p>
+    <h1>Wir sind <em>für Sie</em> da.</h1>
+    <p class="lead">Am schnellsten erreichen Sie uns telefonisch. Alternativ können Sie hier eine Terminanfrage vorbereiten.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap contact-grid">
+    <div>
+      <ul class="info-list">
+        <li><div><span class="lab">Telefon</span><a class="big" href="tel:{{phoneHref}}">{{phone}}</a></div></li>
+        <li><div><span class="lab">Fax</span>030 219 11 779</div></li>
+        <li><div><span class="lab">E-Mail</span><a href="mailto:{{email}}">{{email}}</a></div></li>
+        <li><div><span class="lab">Praxis</span>Markstraße 14<br>13409 Berlin</div></li>
+        <li><div><span class="lab">Hausbesuche</span>in allen Berliner Bezirken</div></li>
+        <li><div><span class="lab">Termine</span>nach Vereinbarung – bitte telefonisch oder über das Formular anfragen</div></li>
+      </ul>
+      <div class="btn-row">
+        <a class="btn btn-line" href="https://www.openstreetmap.org/search?query=Markstra%C3%9Fe%2014%2C%2013409%20Berlin" target="_blank" rel="noopener noreferrer">Auf Karte ansehen (OpenStreetMap)</a>
+      </div>
+      <p class="hint" style="margin-top:14px">Der Link öffnet eine externe Seite. Erst beim Klick werden Daten an den Kartenanbieter übertragen.</p>
+    </div>
+
+    <form class="form" id="requestForm" data-to="{{email}}" action="mailto:{{email}}" method="post" enctype="text/plain" novalidate>
+      <h2 id="termin" style="font-size:2.6rem;margin-bottom:.5em">Terminanfrage</h2>
+      <p class="notice">Bitte senden Sie keine detaillierten Gesundheitsdaten per E-Mail. Die Anfrage wird als vorbereitete E-Mail in Ihrem E-Mail-Programm geöffnet – es werden keine Daten an Dritte übertragen.</p>
+      <div class="row-2">
+        <div class="field"><label for="f-name">Name *</label><input id="f-name" name="name" type="text" autocomplete="name" required><span class="err" role="alert">Bitte geben Sie Ihren Namen an.</span></div>
+        <div class="field"><label for="f-phone">Telefon *</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required><span class="err" role="alert">Bitte geben Sie eine Telefonnummer an.</span></div>
+      </div>
+      <div class="field"><label for="f-email">E-Mail (optional)</label><input id="f-email" name="email" type="email" autocomplete="email"></div>
+      <div class="field"><label for="f-topic">Anliegen *</label>
+        <select id="f-topic" name="topic" required>
+          <option value="">Bitte wählen …</option>
+          <option>Krankengymnastik</option>
+          <option>Manuelle Lymphdrainage</option>
+          <option>Atem- / Inhalationstherapie</option>
+          <option>Massage / Wärme- / Kälte- / Elektrotherapie</option>
+          <option>Becken-Boden-Training</option>
+          <option>Schwangerschafts- / Rückbildungsgymnastik</option>
+          <option>Seniorengruppengymnastik</option>
+          <option>Taping</option>
+          <option>Anderes / noch unklar</option>
+        </select><span class="err" role="alert">Bitte wählen Sie ein Anliegen.</span></div>
+      <div class="field"><label for="f-when">Wunschzeitraum (optional)</label><input id="f-when" name="when" type="text" placeholder="z. B. vormittags, ab nächster Woche"></div>
+      <div class="field"><label class="check" for="f-home"><input id="f-home" name="home" type="checkbox" value="ja"><span>Ich wünsche einen Hausbesuch.</span></label></div>
+      <div class="field"><label for="f-msg">Nachricht (optional)</label><textarea id="f-msg" name="msg"></textarea></div>
+      <div class="field"><label class="check" for="f-consent"><input id="f-consent" name="consent" type="checkbox" required><span>Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen und bin damit einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verwendet werden. *</span></label><span class="err" role="alert">Bitte stimmen Sie der Datenschutzerklärung zu.</span></div>
+      <button class="btn btn-primary btn-block" type="submit">E-Mail vorbereiten<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
