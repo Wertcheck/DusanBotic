@@ -146,7 +146,8 @@ export function createServer(env = process.env) {
 }
 if (import.meta.url === `file://${process.argv[1]}`) {
   const s = createServer(); const port = +(process.env.PORT || 8787);
-  s.listen(port, process.env.HOST || '127.0.0.1', () => console.log(`Buchungs-Backend läuft auf Port ${port}`));
+  const host = process.env.HOST || (process.env.PORT ? '0.0.0.0' : '127.0.0.1'); // Plattformen (Render u. a.) setzen PORT und erwarten Bindung an 0.0.0.0
+  s.listen(port, host, () => console.log(`Buchungs-Backend läuft auf Port ${port}`));
   const stop = () => { s.close(() => { try { s.db.close(); } catch {} process.exit(0); }); setTimeout(() => process.exit(0), 8000).unref(); };
   process.on('SIGTERM', stop); process.on('SIGINT', stop);
 }
