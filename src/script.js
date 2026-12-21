@@ -44,6 +44,49 @@
     items.forEach(function (el) { el.classList.add('in'); });
   }
 
+
+  // Parallax (nur wenn Bewegung erlaubt): Elemente mit data-py verschieben sich minimal gegen die Scrollrichtung
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var py = document.querySelectorAll('[data-py]');
+  var band = document.querySelector('[data-band]');
+  if (!reduce && (py.length || band)) {
+    var ticking = false;
+    var update = function () {
+      ticking = false;
+      var y = window.scrollY, vh = window.innerHeight;
+      if (y < vh * 1.6) py.forEach(function (el) {
+        var k = parseFloat(el.getAttribute('data-py')) || 0;
+        el.style.setProperty('--py', (y * k).toFixed(1) + 'px');
+      });
+      if (band) {
+        var r = band.parentNode.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < vh) band.style.setProperty('--bx', (-(vh - r.top) * 0.35).toFixed(1) + 'px');
+      }
+    };
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  }
+
+  // Orientierungshilfe: rein clientseitig, keine Übertragung
+  var fb = document.getElementById('finder-box');
+  if (fb) {
+    var panels = fb.querySelectorAll('.fo');
+    var show = function (v) { panels.forEach(function (p) { p.hidden = p.getAttribute('data-for') !== v; }); };
+    fb.addEventListener('change', function (e) { if (e.target.name === 'topic') show(e.target.value); });
+    show(fb.querySelector('input[name=topic]:checked').value);
+  }
+
+  // Externe Buchung: Hinweisdialog vor der Weiterleitung (nur wenn BOOKING_URL gesetzt ist)
+  var dlg = document.getElementById('extDialog');
+  if (dlg && dlg.showModal) {
+    document.querySelectorAll('a[data-ext]').forEach(function (a) {
+      a.addEventListener('click', function (e) { e.preventDefault(); dlg.showModal(); });
+    });
+    var go = document.getElementById('extGo');
+    if (go) go.addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+  }
+
   // Terminanfrage: Validierung + vorbereitete E-Mail (mailto). Es werden keine Daten an Server übertragen.
   var form = document.getElementById('requestForm');
   if (!form) return;

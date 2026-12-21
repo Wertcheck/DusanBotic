@@ -1,14 +1,22 @@
-# Bewertungsmatrix – „The $10K Checklist“ (verbindlicher Standard)
+# Bewertungsmatrix – „The $10K Checklist“ (Stand: Redesign v2)
 
-Designrichtung: **„Stille Linie“** – redaktionell, ruhig, klinisch-warm. Eine durchgezogene Linie (Wirbelsäule · Atem · Wege) ist das Leitmotiv. Nummerierte Linienlisten statt Kartenraster, große Serifen-Headlines, ein einziger Akzent.
+Designrichtung v2: **„Stille Linie, in Bewegung“** – redaktionell (Instrument Serif + Manrope), ruhig und klinisch-warm, ergänzt um Dynamik: Markenfigur im Ausfallschritt auf organischer Fläche mit Parallax-Konturlinien, Wellen-Sektionsübergänge, scroll-gekoppeltes Leistungsband, Akzentfläche für Terminwege, clientseitige Orientierungshilfe. Marke: `docs/BRAND_GUIDELINES.md`. Buchung: `docs/BOOKING.md`. Vorher/Nachher: `docs/compare/`.
 
-| # | Kriterium | Entscheidung / Ziel (vor Umsetzung festgelegt) | Messbarer Prüfnachweis | Ergebnis |
-|---|-----------|-----------------------------------------------|------------------------|----------|
-| 1 | Point of view | Redaktioneller Stil, Linien-Leitmotiv, keine Karten-/Pill-/Verlaufs-Optik, eigene Marke (Monogramm aus zwei Schwüngen) | Unabhängiges Design-Review; Screenshot-Sichtung | Unabhängiges Review: 7,5/10 (redaktionelle Linienlisten, Serif-Display, kein Karten-Template). Schwäche: Kontaktseite funktional. |
-| 2 | Typografie | Instrument Serif (Display) + Manrope (Text), beide selbst gehostet; Hierarchie nur über Größe/Gewicht/Kursiv | Computed-Styles: ≤ 2 Familien, definierte Skala; keine Inter/Roboto | Review 8,5/10. Instrument Serif + Manrope (selbst gehostet), Test: 2 Familien, kein Inter/Roboto. |
-| 3 | Farbsystem | 5 Farben: Tinte-Petrol, Papier, Knochen, Salbei (nur Tönung), Ton-Rot (einziger Akzent). Keine Verläufe | CSS-Audit auf `gradient`; Kontrastberechnung aller Text/Hintergrund-Paare ≥ 4,5:1 (große Schrift ≥ 3:1) | Review 9/10. 5 Kernfarben, 0 Gradients (Test), Weiß auf Akzent 6,07:1. |
-| 4 | Hierarchie | Primär/Sekundär/Tertiär je Sektion, Weißraum ≥ 96 px Desktop, keine Wände aus Karten | Screenshot-Review; max. 1 Primär-CTA je Viewport | Review 8/10. Tablet-Hero nachgebessert (zweispaltig ab 700 px); Silbentrennung in Headlines abgeschaltet. |
-| 5 | Bildsprache | Keine Stockfotos (keine echten Praxisfotos vorhanden). Eigene Linien-Illustrationen in einheitlicher Art Direction (Strichstärke, Farben) | Alle Bilder = eigene SVGs, 0 Fremdbilder; Fotos als offener Punkt | Review 6,5/10. Eigene Linien-Illustrationen, 0 Stockfotos. **Offen:** keine echten Praxisfotos vorhanden → Voraussetzung für die volle Wirkung. |
-| 6 | Motion | Linien zeichnen sich einmal ein, Haarlinien wachsen, Headline-Zeilen steigen im Hero auf, Hover-Unterstreichungen. Kein Fade-up auf Karten | Reduced-Motion-Test (keine Animation, Inhalt sichtbar); Code-Review | Review 8/10. Linien zeichnen sich einmal ein, Haarlinien wachsen, Hero-Zeilen steigen auf; Reduced-Motion-Test bestanden. |
-| 7 | Mobile | Eigenes Mobile-Layout: Vollbild-Menü, Fakten-Leiste, feste Anruf-/Termin-Leiste, Listen statt Spalten, Daumen-Ziele ≥ 48 px | Screenshots 360/390/430 px; kein horizontaler Overflow; Tap-Target-Messung | Review 7,5/10. Eigenes Mobil-Layout; Test: kein Overflow bei 360–1440 px, Tap-Ziele ≥ 44 px; redundanter Fixbalken auf Kontakt/Recht entfernt. |
-| 8 | Unsichtbares | < 2 s Laden, WCAG AA, Tastatur, Semantik, Meta/OG/JSON-LD, Sitemap | Gewicht in KB, Lighthouse/Playwright-Messung, axe-artige Checks, Tab-Test | Review 8/10. Slow-4G+CPU 4×: FCP ≈ 0,8 s, Load ≈ 1,0 s; 94 KB kritisch; Kontrast AA auf allen 8 Seiten; Tastatur 100 % erreichbar; 97/97 automatische Prüfungen. |
+Bewertung = unabhängiges Review (separater, nur lesender QA-Agent, Screenshots 360–1440 px + automatische Prüfungen), danach Nachbesserung der gefundenen Mängel.
+
+| # | Kriterium | Umsetzung | Prüfnachweis | Review (1–10) |
+|---|-----------|-----------|--------------|---------------|
+| 1 | Point of view | Eigene Markenfigur (Ausfallschritt, Arme diagonal) als Logo *und* Hero-Bild; Headline „Bewegung, die wieder trägt.“ mit Kursiv-Akzent; kein Karten-Template | Review, Screenshots vorher/nachher | 8 |
+| 2 | Typografie | Instrument Serif + Manrope, selbst gehostet, skalierte Hierarchie | Test: 2 Familien, kein Inter/Roboto | 9 |
+| 3 | Farbsystem | 5 Farben, ein Akzent (Ton), **0 Verläufe** | Test CSS-Audit `gradient`; Kontrast aller Textknoten auf 8 Seiten ≥ AA (inkl. Akzentfläche) | 8,5 |
+| 4 | Hierarchie | Sektionsnummern, Labels, ein Primär-CTA je Bereich; Wellenübergänge | Review | 8 |
+| 5 | Bildsprache | Eigene Illustration, keine Stockfotos; Hero mit Figur/Blob/Konturen. **Offen:** echte Praxisfotos; Hausbesuch-Grafik (Strahlenrouten) wirkt noch zurückhaltend | Review | 6,5–7 |
+| 6 | Motion | Zeilen-Aufstieg, Linien-Zeichnen, Kopf-Pop, Blob-Drift, Parallax (max. ~0,14 × Scroll), Band, Seitenübergang. Alles aus bei `prefers-reduced-motion` (Band umbrochen statt abgeschnitten) | Test Reduced Motion; Review | 7,5 |
+| 7 | Mobile | Eigenes Layout: Vollbild-Menü, feste Anruf-/Termin-Leiste, Listen statt Spalten, Figur schon im ersten Screen sichtbar, Chips neu platziert | Overflow-Test 360–1440 px; Tap-Ziele ≥ 44 px | 7,5–8 |
+| 8 | Unsichtbares | Semantik, Tastatur (Finder per Pfeiltasten), Skip-Link, JSON-LD je indexierbarer Seite (Physiotherapy / WebPage + BreadcrumbList), Canonical/OG, 0 externe Anfragen | 105/106 automatische Prüfungen (die verbleibende „keine localhost-URLs“ gilt nur für Produktions-Build und ist dort erfüllt); Phase 1: FCP ≈ 0,8 s, kritisch 94 KB | 7–8 |
+
+## Behobene Review-Befunde
+Hero-Chips verdeckten die Figur → neu platziert; Reduced-Motion-Band abgeschnitten → umbrochen; Pfeil-Icon auf hellem Button → Tintenfarbe; doppelte Mobil-CTAs → Hero-Telefon-Button mobil entfernt (Leiste bleibt); `scroll-margin` für Anker/Finder; JSON-LD auf allen indexierbaren Seiten.
+
+## Offene Punkte
+Echte Fotos/Teamfotos; Entscheidung zur Online-Buchung (`docs/BOOKING.md`); USt-IdNr. im Impressum; Lighthouse/axe nicht im Container ausgeführt (nach Deployment empfohlen); Logo-Mindestgröße 24 px nur per Sichtprüfung belegt.

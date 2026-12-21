@@ -15,3 +15,8 @@ docs/QUALITY.md    Bewertungsmatrix „$10K Checklist“
 **Entwickeln:** `node build.mjs` · `python3 -m http.server 8765 -d dist` · `BASE=http://localhost:8765 node tests/qa.cjs`
 (QA und Screenshots benötigen `playwright`.) **Stammdaten** (Adresse, Telefon, E-Mail) stehen zentral in `build.mjs` (`BUSINESS`).
 **Deployment:** GitHub Actions → GitHub Pages (`.github/workflows/pages.yml`).
+
+## Marke & Buchung (Redesign v2)
+- Corporate Identity: `docs/BRAND_GUIDELINES.md`, Logos: `assets/brand/`, Generator `tools/make-logos.cjs`, `tools/make-icons.cjs`.
+- Online-Buchung: `docs/BOOKING.md` – aktivierbar über `BOOKING_URL` / `BOOKING_PROVIDER` beim Build.
+- Tests: `node tests/qa.cjs` (Server auf `BASE`, Build mit `SITE_URL=$BASE`), `node tests/booking.cjs`.

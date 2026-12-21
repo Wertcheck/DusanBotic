@@ -2,22 +2,24 @@
 <section class="hero">
   <div class="wrap">
     <div class="hero-grid">
-      <div>
+      <div class="hero-copy">
         <p class="label">Physiotherapie · Berlin</p>
         <h1><span class="l"><span>Bewegung,</span></span><span class="l"><span>die <em>wieder</em></span></span><span class="l"><span>trägt.</span></span></h1>
-      </div>
-      <div class="hero-art">{{art:spine}}</div>
-    </div>
-    <div class="hero-foot">
-      <div>
         <p class="lead">Seit mehr als 15 Jahren begleitet die Praxis Dusan Botic Menschen im Großraum Berlin – mit Schwerpunkt Onkologie und komplexen Behandlungen. In der Praxis und bei Ihnen zu Hause.</p>
         <div class="btn-row">
-          <a class="btn btn-primary" href="kontakt.html#termin">Termin anfragen<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn btn-primary" href="{{bookHref}}"{{bookAttrs}}>{{bookLabel}}{{i:arrow}}</a>
           <a class="btn btn-line" href="tel:{{phoneHref}}">{{icon:phone}}{{phone}}</a>
         </div>
+        <p class="hero-note">{{i:home}}Hausbesuche in allen Berliner Bezirken</p>
+      </div>
+      <div class="hero-stage">
+        {{art:hero}}
+        <span class="hero-chip chip-a" data-py="0.14">{{i:drop}}Schwerpunkt Onkologie</span>
+        <span class="hero-chip chip-b" data-py="-0.1">{{i:home}}Hausbesuche in ganz Berlin</span>
+        <span class="hero-chip chip-c" data-py="0.07">{{i:group}}Team in 5 Sprachen + Gebärdensprache</span>
       </div>
     </div>
-    <dl class="facts" aria-label="Auf einen Blick" style="margin-bottom:0">
+    <dl class="facts" aria-label="Auf einen Blick">
       <div class="fact"><dt class="sr">Erfahrung</dt><dd style="margin:0"><b>15+</b><span>Jahre Praxis im Großraum Berlin</span></dd></div>
       <div class="fact"><dt class="sr">Hausbesuche</dt><dd style="margin:0"><b>Alle</b><span>Berliner Bezirke – wir kommen zu Ihnen</span></dd></div>
       <div class="fact"><dt class="sr">Sprachen</dt><dd style="margin:0"><b>5+1</b><span>Sprachen im Team, plus Gebärdensprache</span></dd></div>
@@ -25,54 +27,92 @@
   </div>
 </section>
 
-<section class="section section-ink" id="schwerpunkte">
+<div class="band" aria-hidden="true"><div class="band-track" data-band>
+  <span>Manuelle Lymphdrainage</span><i></i><span>Krankengymnastik</span><i></i><span>Atemtherapie</span><i></i><span>Onkologie</span><i></i><span>Neurologie</span><i></i><span>Orthopädie</span><i></i><span>Hausbesuche</span><i></i><span>Manuelle Lymphdrainage</span><i></i><span>Krankengymnastik</span><i></i><span>Atemtherapie</span>
+</div></div>
+
+<section class="section section-ink has-wave" id="schwerpunkte">
+  <div class="wave" aria-hidden="true"><svg viewBox="0 0 1440 80" preserveAspectRatio="none" focusable="false"><path d="M0 80V44C200 4 420 8 640 36S1080 76 1260 40C1340 24 1400 20 1440 28V80Z"/></svg></div>
   <div class="wrap">
     <div class="feature">
       <div>
         <p class="label">Behandlungsschwerpunkt</p>
         <h2>Onkologie – <em>unser</em> Schwerpunkt.</h2>
         <p class="lead">Physiotherapeutische Begleitung bei onkologischen Erkrankungen – unter anderem mit Manueller Lymphdrainage, Krankengymnastik und Atemtherapie.</p>
+        <ul class="feature-points" aria-label="Eingesetzte Methoden"><li>{{i:drop}}Manuelle Lymphdrainage</li><li>{{i:bend}}Krankengymnastik</li><li>{{i:breath}}Atemtherapie</li></ul>
         <div class="btn-row"><a class="btn btn-line" href="kontakt.html#termin">Beratung anfragen</a></div>
       </div>
       {{art:waves}}
     </div>
-    <div class="feature-sub">
-      <p class="label" style="margin-bottom:18px">Außerdem: komplexe Behandlungen aus</p>
-      <ol class="idx">
-        <li><span class="n">01</span><h3>Neurologie</h3><p>Komplexe Behandlungen bei neurologischen Erkrankungen.</p></li>
-        <li><span class="n">02</span><h3>Innere Medizin</h3><p>Therapie bei internistischen Erkrankungen, etwa mit Atem- und Inhalationstherapie.</p></li>
-        <li><span class="n">03</span><h3>Chirurgie</h3><p>Begleitung nach Operationen – für Mobilität, Kraft und Sicherheit im Alltag.</p></li>
-        <li><span class="n">04</span><h3>Orthopädie</h3><p>Behandlung von Beschwerden an Gelenken, Muskeln und Wirbelsäule.</p></li>
-      </ol>
+    <ol class="focus-row" aria-label="Weitere Schwerpunkte">
+      <li>{{i:bolt}}<h3>Neurologie</h3><p>Komplexe Behandlungen bei neurologischen Erkrankungen.</p></li>
+      <li>{{i:breath}}<h3>Innere Medizin</h3><p>Therapie bei internistischen Erkrankungen, etwa mit Atem- und Inhalationstherapie.</p></li>
+      <li>{{i:tape}}<h3>Chirurgie</h3><p>Begleitung nach Operationen – für Mobilität, Kraft und Sicherheit im Alltag.</p></li>
+      <li>{{i:bend}}<h3>Orthopädie</h3><p>Behandlung von Beschwerden an Gelenken, Muskeln und Wirbelsäule.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="finder">
+  <div class="wrap">
+    <div class="shead">
+      <p class="label"><span>01</span>Orientierung</p>
+      <div><h2>Wobei können wir <em>unterstützen</em>?</h2><p class="lead">Wählen Sie Ihr Anliegen – Sie sehen, welche Leistungen infrage kommen. Es werden keine Daten übertragen oder gespeichert.</p></div>
+    </div>
+    <div class="finder" id="finder-box">
+      <fieldset>
+        <legend>Mein Anliegen</legend>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="topic" value="onko" checked><span>{{i:drop}}Onkologische Erkrankung</span></label>
+          <label class="opt"><input type="radio" name="topic" value="neuro"><span>{{i:bolt}}Neurologische Erkrankung</span></label>
+          <label class="opt"><input type="radio" name="topic" value="innere"><span>{{i:breath}}Atemwege / Innere Medizin</span></label>
+          <label class="opt"><input type="radio" name="topic" value="op"><span>{{i:tape}}Nach einer Operation</span></label>
+          <label class="opt"><input type="radio" name="topic" value="ortho"><span>{{i:bend}}Rücken, Gelenke, Muskeln</span></label>
+          <label class="opt"><input type="radio" name="topic" value="frau"><span>{{i:ring}}Schwangerschaft &amp; Beckenboden</span></label>
+          <label class="opt"><input type="radio" name="topic" value="home"><span>{{i:home}}Ich kann nicht in die Praxis kommen</span></label>
+        </div>
+      </fieldset>
+      <div class="finder-out" aria-live="polite">
+        <div class="fo" data-for="onko"><h3>Onkologie</h3><p>Unser Behandlungsschwerpunkt.</p><ul><li>{{i:drop}}Manuelle Lymphdrainage</li><li>{{i:bend}}Krankengymnastik</li><li>{{i:breath}}Atemtherapie</li></ul></div>
+        <div class="fo" data-for="neuro"><h3>Neurologie</h3><p>Komplexe Behandlungen bei neurologischen Erkrankungen.</p><ul><li>{{i:bend}}Krankengymnastik</li><li>{{i:home}}Auf Wunsch als Hausbesuch</li></ul></div>
+        <div class="fo" data-for="innere"><h3>Innere Medizin</h3><p>Therapie bei internistischen Erkrankungen.</p><ul><li>{{i:breath}}Atem- &amp; Inhalationstherapie</li><li>{{i:bend}}Krankengymnastik</li></ul></div>
+        <div class="fo" data-for="op"><h3>Nach einer Operation</h3><p>Begleitung für Mobilität, Kraft und Sicherheit im Alltag.</p><ul><li>{{i:bend}}Krankengymnastik</li><li>{{i:drop}}Manuelle Lymphdrainage</li><li>{{i:home}}Auf Wunsch als Hausbesuch</li></ul></div>
+        <div class="fo" data-for="ortho"><h3>Orthopädie</h3><p>Beschwerden an Gelenken, Muskeln und Wirbelsäule.</p><ul><li>{{i:bend}}Krankengymnastik</li><li>{{i:pull}}Traktion</li><li>{{i:flame}}Wärme-, Kälte- &amp; Elektrotherapie</li><li>{{i:tape}}Taping</li></ul></div>
+        <div class="fo" data-for="frau"><h3>Schwangerschaft &amp; Beckenboden</h3><p>Gruppen- und Einzelangebote.</p><ul><li>{{i:group}}Schwangerschafts- &amp; Rückbildungsgymnastik</li><li>{{i:ring}}Becken-Boden-Training</li></ul></div>
+        <div class="fo" data-for="home"><h3>Hausbesuche</h3><p>Die Therapie kommt zu Ihnen – in allen Berliner Bezirken.</p><ul><li>{{i:home}}Behandlung bei Ihnen zu Hause</li><li>{{i:phone}}Bitte bei der Terminanfrage angeben</li></ul></div>
+        <p class="hint">Welche Behandlung konkret möglich ist, richtet sich nach Ihrer Verordnung und Ihrem Beschwerdebild. Wir beraten Sie gern.</p>
+        <div class="btn-row"><a class="btn btn-primary" href="kontakt.html#termin">Termin anfragen{{i:arrow}}</a></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="section" id="leistungen">
+<section class="section" id="leistungen" style="padding-top:0">
   <div class="wrap">
     <div class="shead">
-      <p class="label"><span>01</span>Leistungsprofil</p>
+      <p class="label"><span>02</span>Leistungsprofil</p>
       <div><h2>Ein breites Spektrum – <em>individuell</em> abgestimmt.</h2><p class="lead">Als Team aus ausgebildeten und zertifizierten Physiotherapeuten bieten wir Ihnen eine Vielzahl an Behandlungsmethoden.</p></div>
     </div>
     <ol class="idx">
-      <li><span class="n">01</span><h3>Manuelle Lymphdrainage</h3><p>Sanfte, rhythmische Grifftechnik, die den Abtransport von Gewebeflüssigkeit unterstützt.</p></li>
-      <li><span class="n">02</span><h3>Krankengymnastik</h3><p>Allgemeine und spezifische Bewegungstherapie, abgestimmt auf Ihr Beschwerdebild.</p></li>
-      <li><span class="n">03</span><h3>Atem- &amp; Inhalationstherapie</h3><p>Techniken und Übungen, die das Atmen erleichtern.</p></li>
-      <li><span class="n">04</span><h3>Elektro-, Wärme- &amp; Kältetherapie</h3><p>Physikalische Anwendungen wie Reizstrom, Fango und Heißluft.</p></li>
-      <li><span class="n">05</span><h3>Becken-Boden-Training</h3><p>Gezielte Übungen zur Kräftigung und Wahrnehmung der Beckenbodenmuskulatur.</p></li>
-      <li><span class="n">06</span><h3>Gruppen &amp; Spezialangebote</h3><p>Schwangerschafts- und Rückbildungsgymnastik, Seniorengruppengymnastik, Taping und mehr.</p></li>
+      <li><span class="n">01</span><h3>{{i:drop}}Manuelle Lymphdrainage</h3><p>Sanfte, rhythmische Grifftechnik, die den Abtransport von Gewebeflüssigkeit unterstützt.</p></li>
+      <li><span class="n">02</span><h3>{{i:bend}}Krankengymnastik</h3><p>Allgemeine und spezifische Bewegungstherapie, abgestimmt auf Ihr Beschwerdebild.</p></li>
+      <li><span class="n">03</span><h3>{{i:breath}}Atem- &amp; Inhalationstherapie</h3><p>Techniken und Übungen, die das Atmen erleichtern.</p></li>
+      <li><span class="n">04</span><h3>{{i:bolt}}Elektro-, Wärme- &amp; Kältetherapie</h3><p>Physikalische Anwendungen wie Reizstrom, Fango und Heißluft.</p></li>
+      <li><span class="n">05</span><h3>{{i:ring}}Becken-Boden-Training</h3><p>Gezielte Übungen zur Kräftigung und Wahrnehmung der Beckenbodenmuskulatur.</p></li>
+      <li><span class="n">06</span><h3>{{i:group}}Gruppen &amp; Spezialangebote</h3><p>Schwangerschafts- und Rückbildungsgymnastik, Seniorengruppengymnastik, Taping und mehr.</p></li>
     </ol>
     <p style="margin-top:36px"><a class="tlink" href="leistungen.html">Alle 13 Leistungen ansehen →</a></p>
   </div>
 </section>
 
-<section class="section section-bone" id="hausbesuche">
+<section class="section section-bone has-wave" id="hausbesuche">
+  <div class="wave" aria-hidden="true"><svg viewBox="0 0 1440 80" preserveAspectRatio="none" focusable="false"><path d="M0 80V44C200 4 420 8 640 36S1080 76 1260 40C1340 24 1400 20 1440 28V80Z"/></svg></div>
   <div class="wrap split">
     <div>
       <p class="label">Hausbesuche</p>
       <h2 style="margin:.3em 0 .5em">Wir kommen <em>zu Ihnen</em> – in ganz Berlin.</h2>
       <p class="lead">Wenn der Weg in die Praxis zu beschwerlich ist, kommt die Therapie zu Ihnen nach Hause – in allen Berliner Bezirken.</p>
-      <div class="btn-row"><a class="btn btn-primary" href="kontakt.html#termin">Hausbesuch anfragen<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      <div class="btn-row"><a class="btn btn-primary" href="kontakt.html#termin">Hausbesuch anfragen{{i:arrow}}</a></div>
     </div>
     {{art:routes}}
   </div>
@@ -81,7 +121,7 @@
 <section class="section" id="ablauf">
   <div class="wrap">
     <div class="shead">
-      <p class="label"><span>02</span>Ablauf</p>
+      <p class="label"><span>03</span>Ablauf</p>
       <h2>In vier Schritten <em>zum Termin</em>.</h2>
     </div>
     <ol class="steps">
@@ -93,10 +133,11 @@
   </div>
 </section>
 
-<section class="section section-bone" id="team">
+<section class="section section-bone has-wave" id="team">
+  <div class="wave" aria-hidden="true"><svg viewBox="0 0 1440 80" preserveAspectRatio="none" focusable="false"><path d="M0 80V44C200 4 420 8 640 36S1080 76 1260 40C1340 24 1400 20 1440 28V80Z"/></svg></div>
   <div class="wrap">
     <div class="shead">
-      <p class="label"><span>03</span>Das Team</p>
+      <p class="label"><span>04</span>Das Team</p>
       <div><h2>Multikulturell – und <em>in Ihrer Sprache</em>.</h2><p class="lead">Unser Team ist multikulturell. Das erleichtert die Verständigung, gerade wenn es um Gesundheit geht.</p></div>
     </div>
     <ul class="langs" aria-label="Sprachen im Team">
@@ -109,7 +150,7 @@
 <section class="section" id="faq">
   <div class="wrap">
     <div class="shead">
-      <p class="label"><span>04</span>Häufige Fragen</p>
+      <p class="label"><span>05</span>Häufige Fragen</p>
       <h2>Gut zu <em>wissen</em>.</h2>
     </div>
     <div class="faq">
@@ -118,5 +159,20 @@
       <details><summary>Welche Sprachen werden gesprochen?</summary><p>Im Team sprechen wir Deutsch, Kroatisch, Englisch, Polnisch und Russisch. Zusätzlich bieten wir Gebärdensprache an.</p></details>
       <details><summary>Wie vereinbare ich einen Termin?</summary><p>Am schnellsten telefonisch unter <a href="tel:{{phoneHref}}">{{phone}}</a>. Alternativ nutzen Sie das <a href="kontakt.html#termin">Anfrageformular</a>.</p></details>
     </div>
+  </div>
+</section>
+
+<section class="section section-clay has-wave" id="termin">
+  <div class="wave" aria-hidden="true"><svg viewBox="0 0 1440 80" preserveAspectRatio="none" focusable="false"><path d="M0 80V44C200 4 420 8 640 36S1080 76 1260 40C1340 24 1400 20 1440 28V80Z"/></svg></div>
+  <div class="wrap">
+    <p class="label">Termin</p>
+    <h2>So kommen Sie <em>zu Ihrem Termin</em>.</h2>
+    <p class="lead">Drei Wege – wählen Sie den, der für Sie am bequemsten ist.</p>
+    <div class="book-grid">
+      <div class="book-opt">{{i:phone}}<h3>Anrufen</h3><p>Am schnellsten – wir besprechen Anliegen und Verordnung direkt.</p><a class="big" href="tel:{{phoneHref}}">{{phone}}</a></div>
+      <div class="book-opt">{{i:cal}}<h3>Termin anfragen</h3><p>Kurzes Formular mit möglichst wenigen Angaben. Bitte keine Diagnosen eintragen.</p><a class="btn btn-light" href="{{bookHref}}"{{bookAttrs}}>{{bookLabel}}{{i:arrow}}</a></div>
+      <div class="book-opt">{{i:home}}<h3>Hausbesuch</h3><p>In allen Berliner Bezirken. Geben Sie dies bei der Anfrage einfach an.</p><a class="btn btn-light" href="kontakt.html#termin">Hausbesuch anfragen{{i:arrow}}</a></div>
+    </div>
+    <ul class="trust"><li>{{i:shield}}Keine Tracking- oder Marketing-Skripte</li><li>{{i:check}}Sparsame Datenerhebung</li><li>{{i:pin}}Markstraße 14, 13409 Berlin</li></ul>
   </div>
 </section>

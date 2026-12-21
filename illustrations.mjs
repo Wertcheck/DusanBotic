@@ -46,3 +46,25 @@ export function waves() {
   }
   return `<svg class="art" viewBox="0 0 560 240" fill="none" stroke="currentColor" stroke-width="1.5" role="img" aria-label="Wellenlinien als Sinnbild für Atmung und Lymphfluss" data-draw>${p}</svg>`;
 }
+
+/** Hero-Komposition: organische Fläche, fließende Konturlinien (Parallax-Ebene) und die Markenfigur groß, die sich aufbaut. */
+export function heroArt() {
+  let lines = '';
+  for (let k = 0; k < 9; k++) {
+    let d = '';
+    for (let x = -20; x <= 540; x += 10) d += `${x > -20 ? 'L' : 'M'}${x} ${f(120 + k * 56 + 26 * Math.sin(x / 90 + k * 0.7) + 14 * Math.sin(x / 41 + k))}`;
+    lines += `<path style="--d:${(k * 0.1).toFixed(1)}s" d="${d}" stroke-opacity="${(0.1 + (k % 3) * 0.06).toFixed(2)}"/>`;
+  }
+  const fig = `<g transform="translate(70 60) scale(3.6)" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path class="fg" style="--d:.2s" stroke-width="11" d="M51 29 L46 52"/>
+<path class="fg" style="--d:.45s" stroke-width="8.5" d="M57 29 L78 15"/>
+<path class="fg" style="--d:.55s" stroke-width="8.5" d="M45 30 L27 22"/>
+<path class="fg" style="--d:.7s" stroke-width="10" d="M52 61 L72 64 L72 86"/>
+<path class="fg" style="--d:.85s" stroke-width="10" d="M44 62 L15 84"/>
+<path class="fg accent" style="--d:1.2s" stroke-width="3" d="M8 95 C34 91 62 98 92 92"/></g>
+<circle class="head" cx="${70 + 53 * 3.6}" cy="${60 + 12 * 3.6}" r="${7.4 * 3.6}" fill="currentColor" stroke="none"/>`;
+  return `<svg class="art hero-svg" viewBox="0 0 520 660" fill="none" stroke="currentColor" stroke-width="1.5" role="img" aria-label="Die Markenfigur im Ausfallschritt mit erhobenen Armen, umgeben von fließenden Linien" data-draw>
+<path class="blob" d="M262 18C380 8 500 92 506 230c6 120-24 190-70 290-48 104-170 142-262 108C80 594 22 506 20 392 18 270 40 170 120 88 168 40 212 22 262 18Z" fill="var(--sage)" stroke="none"/>
+<g class="flow" data-py="0.10" stroke="var(--ink)">${lines}</g>
+<g class="figure" data-py="-0.05" stroke="var(--ink)" color="var(--clay)">${fig}</g></svg>`;
+}

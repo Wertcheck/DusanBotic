@@ -85,7 +85,7 @@ const ratio = (a, b) => { const [l1, l2] = [lum(a), lum(b)].sort((x, y) => y - x
     const seq = []; for (let i = 0; i < 70; i++) { await p.keyboard.press('Tab'); seq.push(await p.evaluate(() => { const e = document.activeElement; const cs = getComputedStyle(e); return { t: e.tagName, txt: (e.textContent || '').trim().slice(0, 20), outline: cs.outlineStyle !== 'none' && parseFloat(cs.outlineWidth) >= 2 }; })); }
     ok('08 Tastatur: Skip-Link ist erstes Fokusziel', /Zum Inhalt/.test(seq[0].txt), seq[0].txt);
     ok('08 Tastatur: Fokus-Indikator ≥ 2px an allen Zielen', seq.every((s) => s.t === 'BODY' || s.outline), seq.filter((s) => s.t !== 'BODY' && !s.outline).map((s) => s.txt).join(','));
-    const r = await p.evaluate(() => { const vis = [...document.querySelectorAll('a[href],button,summary,input,select,textarea')].filter((e) => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden' && !(e.closest('details:not([open])') && e.tagName !== 'SUMMARY')); return { n: vis.length, seen: vis.filter((e) => window.__seen.has(e)).length }; });
+    const r = await p.evaluate(() => { const vis = [...document.querySelectorAll('a[href],button,summary,input,select,textarea')].filter((e) => e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden' && !(e.type === 'radio' && !e.checked) && !(e.closest('details:not([open])') && e.tagName !== 'SUMMARY')); return { n: vis.length, seen: vis.filter((e) => window.__seen.has(e)).length }; });
     ok('08 Tastatur: alle sichtbaren interaktiven Elemente per Tab erreichbar', r.seen === r.n, `${r.seen}/${r.n}`);
     await c.close(); }
   // FAQ per Tastatur
@@ -104,7 +104,7 @@ const ratio = (a, b) => { const [l1, l2] = [lum(a), lum(b)].sort((x, y) => y - x
     await c.close(); }
   // Reduced Motion
   { const c = await b.newContext({ reducedMotion: 'reduce', viewport: { width: 1280, height: 800 } }); const p = await c.newPage(); await p.goto(BASE + '/index.html', { waitUntil: 'networkidle' });
-    const r = await p.evaluate(() => { const l = document.querySelector('.hero h1 .l>span'); const s = document.querySelector('[data-draw] rect'); return { t: getComputedStyle(l).transform, off: getComputedStyle(s).strokeDashoffset, an: getComputedStyle(l).animationName }; });
+    const r = await p.evaluate(() => { const l = document.querySelector('.hero h1 .l>span'); const s = document.querySelector('.hero-svg .fg'); return { t: getComputedStyle(l).transform, off: getComputedStyle(s).strokeDashoffset, an: getComputedStyle(l).animationName }; });
     ok('06 Reduced Motion: keine Animation, Inhalte sichtbar', (r.t === 'none' || r.t === 'matrix(1, 0, 0, 1, 0, 0)') && r.off === '0px' && r.an === 'none', JSON.stringify(r)); await c.close(); }
   // Formular
   { const c = await b.newContext({ viewport: { width: 1280, height: 800 } }); const p = await c.newPage(); await p.goto(BASE + '/kontakt.html', { waitUntil: 'networkidle' });
@@ -119,6 +119,35 @@ const ratio = (a, b) => { const [l1, l2] = [lum(a), lum(b)].sort((x, y) => y - x
   for (const w of [360, 390, 430, 768, 1024, 1440]) { const c = await b.newContext({ viewport: { width: w, height: 800 } }); const p = await c.newPage(); let bad = [];
     for (const f of pages) { await p.goto(`${BASE}/${f}`, { waitUntil: 'networkidle' }); const o = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); if (o > 0) bad.push(f); }
     ok(`07 Kein horizontaler Overflow @${w}px`, bad.length === 0, bad.join(',')); await c.close(); }
+  // --- Phase 2: Marke, Orientierung, Buchung ---
+  { const fs = require('fs'); const path = require('path');
+    const files = ['logo-horizontal', 'logo-horizontal-dark', 'logo-compact', 'logo-compact-dark', 'logo-symbol', 'logo-symbol-dark', 'favicon', 'icon-tile'].map((n) => `assets/brand/${n}.svg`);
+    const miss = files.filter((f) => !fs.existsSync(path.join(__dirname, '..', f)));
+    ok('04 Marke: alle 8 SVG-Logovarianten vorhanden', miss.length === 0, miss.join(','));
+    const svgs = files.filter((f) => !miss.includes(f)).map((f) => [f, fs.readFileSync(path.join(__dirname, '..', f), 'utf8')]);
+    ok('04 Marke: gültiges SVG, ohne Raster/Verlauf/Text-Abhängigkeit', svgs.every(([, s]) => /^<svg[\s>]/.test(s.trim()) && !/<image|Gradient|<text/i.test(s)), svgs.filter(([, s]) => /<image|Gradient|<text/i.test(s)).map(([f]) => f).join(','));
+    const pngs = ['apple-touch-icon', 'icon-192', 'icon-512', 'social-icon-1024'].filter((n) => !fs.existsSync(path.join(__dirname, '..', `assets/brand/${n}.png`)));
+    ok('04 Marke: PNG-Icons (Apple-Touch, 192, 512, Social) vorhanden', pngs.length === 0, pngs.join(','));
+    const c = await b.newContext({ viewport: { width: 1280, height: 800 } }); const p = await c.newPage(); await p.goto(BASE + '/index.html', { waitUntil: 'networkidle' });
+    await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await p.waitForTimeout(600);
+    const lg = await p.evaluate(() => [...document.querySelectorAll('img.brand-logo,img.footer-logo')].map((i) => i.complete && i.naturalWidth > 0 && !!i.alt));
+    ok('04 Marke: Header- und Footer-Logo laden, mit alt-Text', lg.length === 2 && lg.every(Boolean), JSON.stringify(lg));
+    const ic = await p.evaluate(() => ['icon', 'apple-touch-icon'].every((r) => document.querySelector(`link[rel="${r}"]`)));
+    ok('08 Favicon + Apple-Touch-Icon verlinkt', ic);
+    // Orientierungshilfe: Auswahl wechselt Ergebnis, Pfeiltasten funktionieren, keine Netzwerk-/URL-Änderung
+    const before = p.url();
+    await p.click('label.opt:has(input[value=ortho])');
+    const vis = await p.evaluate(() => [...document.querySelectorAll('.fo')].filter((e) => !e.hidden).map((e) => e.dataset.for));
+    ok('06 Orientierungshilfe: zeigt genau das gewählte Ergebnis', vis.length === 1 && vis[0] === 'ortho', vis.join(','));
+    await p.focus('input[name=topic][value=ortho]'); await p.keyboard.press('ArrowDown');
+    const v2 = await p.evaluate(() => [...document.querySelectorAll('.fo')].filter((e) => !e.hidden).map((e) => e.dataset.for));
+    ok('08 Orientierungshilfe: per Pfeiltaste bedienbar, URL unverändert', v2[0] === 'frau' && p.url() === before, v2.join(','));
+    // Ohne Buchungsanbieter keine externen Links/Dialog
+    const ext = await p.evaluate(() => ({ dlg: !!document.getElementById('extDialog'), ex: document.querySelectorAll('a[data-ext]').length }));
+    ok('05 Buchung: ohne BOOKING_URL kein externer Link, kein Dialog (keine Schein-Buchung)', !ext.dlg && ext.ex === 0, JSON.stringify(ext));
+    const gr = await p.evaluate(() => [...document.styleSheets].flatMap((s) => [...s.cssRules]).some((r) => /gradient/i.test(r.cssText)));
+    ok('03 Keine CSS-Verläufe', !gr);
+    await c.close(); }
   await b.close();
 
   const w = Math.max(...res.map((r) => r.name.length));
