@@ -1,0 +1,20 @@
+{
+  "_hinweis": "Vom Praxisinhaber zu füllen. Solange Arbeitszeiten, slotStepMinutes und Behandlungsdauern fehlen, bietet das System KEINE Termine an (es werden keine Verfügbarkeiten erfunden). Siehe docs/BOOKING_CONFIG.md.",
+  "timezone": "Europe/Berlin",
+  "contact": { "name": "Physiotherapie Praxis Dusan Botic", "phone": "030 219 11 777", "address": "Markstraße 14, 13409 Berlin" },
+  "slotStepMinutes": null,
+  "minLeadHours": null,
+  "maxDaysAhead": null,
+  "cancelUntilHours": null,
+  "capacity": 1,
+  "retentionDays": 90,
+  "hours": {},
+  "breaks": {},
+  "treatments": [
+    { "id": "krankengymnastik", "label": "Krankengymnastik / Physiotherapie", "durationMin": null, "bufferMin": 0 },
+    { "id": "lymphdrainage", "label": "Manuelle Lymphdrainage", "durationMin": null, "bufferMin": 0 },
+    { "id": "atemtherapie", "label": "Atem- & Inhalationstherapie", "durationMin": null, "bufferMin": 0 },
+    { "id": "neuro-ortho", "label": "Neurologische / orthopädische Behandlung", "durationMin": null, "bufferMin": 0 },
+    { "id": "hausbesuch", "label": "Hausbesuch", "durationMin": null, "bufferMin": null, "home": true, "hint": "Wir kommen zu Ihnen – in allen Berliner Bezirken." }
+  ]
+}

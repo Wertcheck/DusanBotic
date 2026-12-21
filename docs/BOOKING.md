@@ -2,6 +2,9 @@
 
 **Doctolib ist ausgeschlossen** (Vorgabe). Stand: Dezember 2026.
 
+## Update: eigenes Buchungs-Backend (empfohlener Weg ohne Fremdvertrag)
+Zusätzlich zur Anbieter-Einbettung gibt es nun ein **vollständig implementiertes, getestetes eigenes Backend** (`server/`, Beschreibung und Betrieb: `docs/BACKEND.md`). Es braucht keinen Anbietervertrag, aber einen **EU-Server, HTTPS-Domain, SMTP-Postfach und AVVs mit Hoster/Mail-Dienst** – diese liegen beim Inhaber. Aktivierung über `BOOKING_API_URL`; Vorrang vor `BOOKING_EMBED_URL`. Hero/Header/mobil: „Termin buchen“, Kontakt: „Online Termin buchen“.
+
 ## Status (ehrlich)
 Die **Website-Seite der Buchung ist vollständig umgesetzt und getestet** (Seite `termin-buchen.html`, CTAs, Zwei-Klick-Einwilligung, CSP, Datenschutztext, Tests). Es ist **noch kein Anbieter-Konto vorhanden**: Ich habe weder ein Konto angelegt noch einen Vertrag geschlossen oder Kosten ausgelöst (Vorgabe). Deshalb zeigt die Live-Seite weiterhin „Termin anfragen“ (E-Mail-Anfrage); `termin-buchen.html` zeigt ohne Anbieter einen ehrlichen Hinweis „in Vorbereitung“ und ist `noindex`. Es wird nirgends eine Buchung vorgetäuscht. Die eigentliche Kalenderlogik (Verfügbarkeiten, Reservierung, Doppelbuchungsschutz, Bestätigungs-Mails, Storno, Praxiskalender) liefert bewusst der Anbieter serverseitig – eine eigene Kalenderlogik auf einer statischen Seite wäre unsicher und unzuverlässig.
 

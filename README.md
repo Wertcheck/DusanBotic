@@ -20,3 +20,4 @@ docs/QUALITY.md    Bewertungsmatrix „$10K Checklist“
 - Corporate Identity: `docs/BRAND_GUIDELINES.md`, Logos: `assets/brand/`, Generator `tools/make-logos.cjs`, `tools/make-icons.cjs`.
 - Online-Buchung: `docs/BOOKING.md` (Anbieterwahl, Architektur, Inbetriebnahme) und `docs/BOOKING_CONFIG.md` (Übergabeliste). Aktivierung per Build-Variablen `BOOKING_EMBED_URL` (iFrame, Zwei-Klick) oder `BOOKING_URL` (Weiterleitung) plus `BOOKING_AVV_CONFIRMED=yes`.
 - Tests: `node tests/qa.cjs` (Server auf `BASE`, Build mit `SITE_URL=$BASE`), `node tests/booking.cjs`, `node tests/embed.cjs` (Mock-Anbieter, keine echten Buchungen).
+- Eigenes Buchungs-Backend: `server/` (Start `node server/server.mjs`), Doku `docs/BACKEND.md`; Tests `node tests/backend.cjs` (API) und `node tests/booking-e2e.cjs` (Browser, echter Ablauf mit Testdaten).

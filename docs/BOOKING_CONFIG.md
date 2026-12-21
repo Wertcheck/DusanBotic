@@ -15,6 +15,7 @@ Nichts davon wurde erfunden oder veröffentlicht; die Website zeigt keine Verfü
 | 9 | Verordnung (Rezept): Pflichtangabe/Hinweis im Formular? Keine Diagnosefelder! | Inhaber | offen |
 | 10 | E-Mail-Adresse für Buchungsbenachrichtigungen (bisher stellabotic@googlemail.com – bestätigen; Gesundheitsdaten nie unverschlüsselt per Mail) und Telefon (030 219 11 777 – bestätigen) | Inhaber | zu bestätigen |
 | 11 | Praxisinterne Zugangsdaten sicher verwalten (starkes Passwort, 2-Faktor, Zugriff nur Berechtigte) | Inhaber | offen |
-| 12 | Einbettungs-URL, Firmenname und Datenschutz-URL des Anbieters → Build-Variablen (`docs/BOOKING.md`) | Inhaber/Entwickler | offen |
+| 11a | **Betrieb des Backends** (Variante eigenes Backend): EU-Server + Domain + HTTPS, SMTP-Postfach (Zugangsdaten), starkes `ADMIN_TOKEN`, AVV mit Hoster und Mail-Dienstleister, Backup-Konzept, Pflege/Updates (`docs/BACKEND.md`) | Inhaber/IT | offen |
+| 12 | Einbettungs-URL, Firmenname und Datenschutz-URL des Anbieters → Build-Variablen (`docs/BOOKING.md`) bzw. bei eigenem Backend `BOOKING_API_URL` | Inhaber/Entwickler | offen |
 | 13 | Juristische Prüfung Datenschutzerklärung 4a, Impressum (USt-IdNr.) | Inhaber/Berater | offen |
 | 14 | Test mit Testdaten (nie echte Patientendaten) inkl. Doppelbuchung, Storno, Praxiskalender | Entwickler + Inhaber | nach Kontoerstellung |

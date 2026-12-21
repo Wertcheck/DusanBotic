@@ -1,0 +1,13 @@
+{
+  "_hinweis": "TEST-KONFIGURATION – erfundene Werte NUR für automatische Tests. Keine echten Praxisangaben.",
+  "timezone": "Europe/Berlin",
+  "contact": { "name": "TEST Praxis", "phone": "030 000 00 000", "address": "Teststraße 1, 10115 Berlin" },
+  "slotStepMinutes": 30, "minLeadHours": 2, "maxDaysAhead": 28, "cancelUntilHours": 24, "capacity": 1, "retentionDays": 90,
+  "hours": { "mon": [["09:00","12:00"],["13:00","16:00"]], "tue": [["09:00","12:00"]], "wed": [["09:00","12:00"]], "thu": [["09:00","12:00"]], "fri": [["09:00","12:00"]] },
+  "breaks": { "mon": [["10:30","11:00"]] },
+  "treatments": [
+    { "id": "kg", "label": "Testbehandlung A", "durationMin": 30 },
+    { "id": "lym", "label": "Testbehandlung B", "durationMin": 60 },
+    { "id": "hb", "label": "Test-Hausbesuch", "durationMin": 45, "bufferMin": 15, "home": true }
+  ]
+}

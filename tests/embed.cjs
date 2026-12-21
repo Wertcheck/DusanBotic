@@ -35,7 +35,7 @@ const serve = (dir, port, hits) => new Promise((r) => { const s = http.createSer
   ok('B URL ohne Parameter/Fragmente mit Daten', p.url() === 'http://localhost:8768/termin-buchen.html');
   await p.goto('http://localhost:8768/index.html');
   const ctas = await p.evaluate(() => ({ h: document.querySelector('.nav-cta').getAttribute('href'), hero: document.querySelector('.hero .btn-primary').getAttribute('href'), bar: document.querySelector('.mb-book').getAttribute('href'), txt: document.querySelector('.nav-cta').textContent.trim(), ext: document.querySelectorAll('a[data-ext]').length }));
-  ok('B CTAs (Header, Hero, mobile Leiste) → termin-buchen.html, „Termin online buchen“', ctas.h === 'termin-buchen.html' && ctas.hero === 'termin-buchen.html' && ctas.bar === 'termin-buchen.html' && /Termin online buchen/.test(ctas.txt) && ctas.ext === 0, JSON.stringify(ctas));
+  ok('B CTAs (Header, Hero, mobile Leiste) → termin-buchen.html, „Termin buchen“', ctas.h === 'termin-buchen.html' && ctas.hero === 'termin-buchen.html' && ctas.bar === 'termin-buchen.html' && /^Termin buchen$/.test(ctas.txt) && ctas.ext === 0, JSON.stringify(ctas));
   await p.goto('http://localhost:8768/kontakt.html'); ok('B Kontaktseite: Buchungsblock verlinkt intern', (await p.getAttribute('.book-block a', 'href')) === 'termin-buchen.html');
   await p.goto('http://localhost:8768/datenschutz.html'); const ds = await p.textContent('.legal');
   ok('B Datenschutzerklärung nennt Anbieter, Zwei-Klick, Auftragsverarbeitung, Warnung vor Gesundheitsangaben', /MockAnbieter/.test(ds) && /Mock GmbH/.test(ds) && /nachdem Sie auf „Kalender laden“/.test(ds) && /Art\. 28/.test(ds) && /keine Angaben zu Diagnosen/.test(ds));
