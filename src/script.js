@@ -87,6 +87,23 @@
     dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
   }
 
+  // Eingebettete Buchung (Zwei-Klick): Der Anbieter-iFrame wird erst nach ausdrücklichem Klick erzeugt.
+  var bl = document.getElementById('bookLoad');
+  if (bl) {
+    bl.addEventListener('click', function () {
+      var host = document.getElementById('bookFrame');
+      var f = document.createElement('iframe');
+      f.src = host.getAttribute('data-src');
+      f.title = 'Online-Terminbuchung (' + host.getAttribute('data-provider') + ')';
+      f.setAttribute('referrerpolicy', 'no-referrer');
+      f.setAttribute('sandbox', 'allow-scripts allow-forms allow-same-origin allow-popups allow-popups-to-escape-sandbox');
+      f.setAttribute('allow', '');
+      host.appendChild(f); host.hidden = false;
+      document.getElementById('bookConsent').hidden = true;
+      host.setAttribute('tabindex', '-1'); host.focus();
+    });
+  }
+
   // Terminanfrage: Validierung + vorbereitete E-Mail (mailto). Es werden keine Daten an Server übertragen.
   var form = document.getElementById('requestForm');
   if (!form) return;

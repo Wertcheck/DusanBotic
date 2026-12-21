@@ -20,3 +20,14 @@ Hero-Chips verdeckten die Figur → neu platziert; Reduced-Motion-Band abgeschni
 
 ## Offene Punkte
 Echte Fotos/Teamfotos; Entscheidung zur Online-Buchung (`docs/BOOKING.md`); USt-IdNr. im Impressum; Lighthouse/axe nicht im Container ausgeführt (nach Deployment empfohlen); Logo-Mindestgröße 24 px nur per Sichtprüfung belegt.
+
+## Nachbesserung 3 – Lighthouse & Buchung (lokaler Build, Lighthouse 13, Chromium headless)
+| Seite | Profil | Perf | A11y | Best Pr. | SEO | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|---|
+| Start | Mobil | 100 | 100 | 100 | 92* | 1,1 s | 0 | 40 ms |
+| Start | Desktop | 100 | 100 | 100 | 92* | 0,3 s | 0 | 0 |
+| Kontakt | Mobil / Desktop | 100 / 100 | 100 / 100 | 100 / 100 | 100 / 100 | 1,1 / 0,3 s | 0,002 / 0,004 | 20 / 0 ms |
+| Leistungen | Mobil | 100 (vorher 96, CLS 0,128) | 100 | 100 | 100 | 1,1 s | 0 | 0 |
+\* „canonical ungültig“ nur im lokalen Build (Canonical zeigt auf `localhost`); gegen die Live-URL nach Deployment erneut messen.
+Behoben: Layout-Shift auf Leistungen (kursive Schrift nicht vorgeladen → Preload ergänzt); Hausbesuch-Grafik mit Salbei-Fläche und größerem Haus aufgewertet.
+Buchung: Doctolib erneut geprüft (Websuche + Profilseite): weiterhin nur das Profil „Dusan Botic“ mit Seestraße 64, 13347 Berlin – nicht der Praxisstandort; auch die Wix-Seite verlinkt kein Doctolib. Daher keine Verlinkung. Der Buchungsschalter (`BOOKING_URL`) ist per `tests/booking.cjs` geprüft (Header, Hero, Kontakt, Footer, mobile Leiste, Menü, Hinweisdialog).

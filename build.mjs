@@ -19,16 +19,30 @@ export const BUSINESS = {
   email: 'stellabotic@googlemail.com',
 };
 
-// Online-Terminbuchung: Solange keine verifizierte Doctolib-/Buchungs-URL der Praxis vorliegt, bleibt die
-// datensparsame Terminanfrage aktiv. Mit BOOKING_URL (z. B. Doctolib-Profil der Praxis) schaltet die Seite um.
-export const BOOKING = { url: process.env.BOOKING_URL || '', provider: process.env.BOOKING_PROVIDER || 'Doctolib' };
-const ext = !!BOOKING.url;
-const book = {
-  href: ext ? BOOKING.url : 'kontakt.html#termin',
-  attrs: ext ? ` data-ext="${BOOKING.provider}" target="_blank" rel="noopener noreferrer"` : '',
-  label: ext ? 'Online-Termin buchen' : 'Termin anfragen',
+// Online-Terminbuchung (siehe docs/BOOKING.md). Drei Betriebsarten, gesteuert über Umgebungsvariablen beim Build:
+//  1. BOOKING_EMBED_URL  – eingebettete Buchung (iFrame des gewählten Anbieters) auf termin-buchen.html, erst nach Klick (Zwei-Klick-Lösung) geladen.
+//  2. BOOKING_URL        – nur externe Weiterleitung mit Hinweisdialog (Fallback, wenn ein Anbieter kein Einbetten erlaubt).
+//  3. keine der beiden   – datensparsame Terminanfrage per E-Mail (kein Schein-Buchungssystem).
+const envUrl = (v) => { try { const u = new URL(v); return (u.protocol === 'https:' || (u.protocol === 'http:' && u.hostname === 'localhost')) ? u.href : ''; } catch { return ''; } };
+export const BOOKING = {
+  url: envUrl(process.env.BOOKING_URL || ''),
+  embed: envUrl(process.env.BOOKING_EMBED_URL || ''),
+  provider: process.env.BOOKING_PROVIDER || 'Terminland',
+  company: process.env.BOOKING_PROVIDER_COMPANY || '',
+  privacy: envUrl(process.env.BOOKING_PROVIDER_PRIVACY_URL || ''),
 };
-
+const emb = !!BOOKING.embed;
+// Sicherung: Eine Buchung mit Patientendaten darf nur live gehen, wenn der AVV mit dem Anbieter geschlossen ist.
+if ((emb || BOOKING.url) && process.env.BOOKING_AVV_CONFIRMED !== 'yes') throw new Error('Buchung aktiv, aber BOOKING_AVV_CONFIRMED=yes fehlt: Auftragsverarbeitungsvertrag mit dem Anbieter zuerst abschließen (docs/BOOKING.md).');
+const ext = !emb && !!BOOKING.url;
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const book = {
+  href: emb ? 'termin-buchen.html' : ext ? BOOKING.url : 'kontakt.html#termin',
+  attrs: ext ? ` data-ext="${esc(BOOKING.provider)}" target="_blank" rel="noopener noreferrer"` : '',
+  label: emb ? 'Termin online buchen' : ext ? 'Online-Termin buchen' : 'Termin anfragen',
+};
+const live = emb || ext;
+const bookBlock = live ? `<div class="book-block"><p class="label">Online</p><a class="btn btn-primary" href="${book.href}"${book.attrs}>${book.label}</a><p class="hint">${emb ? 'Wählen Sie Behandlung und freien Termin direkt auf unserer Seite.' : `Externe Buchung bei ${esc(BOOKING.provider)} – vor der Weiterleitung erhalten Sie einen Hinweis.`}</p></div>` : '';
 const SPRITE = {
   drop: 'M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11Z', breath: 'M3 9h11a3 3 0 1 0-3-3M3 14h15a3 3 0 1 1-3 3M3 19h7', bolt: 'M13 2 5 14h6l-1 8 8-12h-6l1-8Z',
   flame: 'M12 3c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10Z', snow: 'M12 3v18M4.5 7.5l15 9M19.5 7.5l-15 9', ring: 'M12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12ZM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z',
@@ -91,6 +105,7 @@ function page(file, meta, body) {
 <meta name="description" content="${meta.description}">
 <meta name="theme-color" content="#f6f2ea">
 ${robots}
+${meta.csp ? `<meta http-equiv="Content-Security-Policy" content="${meta.csp}">` : ''}
 ${file === '404.html' ? `<base href="${SITE_URL}/">` : ''}
 <link rel="canonical" href="${url}">
 <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml">
@@ -107,6 +122,7 @@ ${file === '404.html' ? `<base href="${SITE_URL}/">` : ''}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 ${ld}
 </head>
@@ -132,7 +148,7 @@ ${body}
   <div class="wrap">
     <p class="footer-label">Termin vereinbaren</p>
     <a class="footer-big" href="tel:${BUSINESS.phoneHref}">${BUSINESS.phone}</a>
-    <p class="footer-sub">Oder <a class="tlink" href="${book.href}"${book.attrs}>${ext ? 'online buchen' : 'Termin online anfragen'}</a> – Hausbesuche in allen Berliner Bezirken.</p>
+    <p class="footer-sub">Oder <a class="tlink" href="${book.href}"${book.attrs}>${live ? 'online buchen' : 'Termin online anfragen'}</a> – Hausbesuche in allen Berliner Bezirken.</p>
   </div>
   <div class="wrap footer-grid">
     <div>
@@ -173,14 +189,47 @@ function parsePage(src) {
   return [JSON.parse(m[1]), src.slice(m[0].length)];
 }
 
+function bookStage() {
+  const types = ['Krankengymnastik / Physiotherapie', 'Manuelle Lymphdrainage', 'Atem- &amp; Inhalationstherapie', 'Neurologische und orthopädische Behandlungen', 'Hausbesuch'];
+  if (!emb) return `<div class="stage-off"><p class="label">Status</p><h2>Die Online-Buchung ist <em>in Vorbereitung</em>.</h2><p class="lead">Bis dahin erreichen Sie uns am schnellsten telefonisch – oder Sie senden eine datensparsame Terminanfrage.</p><div class="btn-row"><a class="btn btn-primary" href="tel:${BUSINESS.phoneHref}">${ico('phone')}${BUSINESS.phone}</a><a class="btn btn-line" href="kontakt.html#termin">Terminanfrage senden</a></div></div>`;
+  const prov = esc(BOOKING.provider);
+  return `<div class="book-stage">
+  <ol class="book-steps" aria-label="So buchen Sie"><li><span class="n">01</span>Behandlung wählen</li><li><span class="n">02</span>Freien Termin wählen</li><li><span class="n">03</span>Kontaktdaten angeben &amp; bestätigen</li><li><span class="n">04</span>Bestätigung per E-Mail</li></ol>
+  <p class="hint">Typische Terminarten: ${types.join(' · ')}. Die genaue Auswahl, Dauer und Verfügbarkeit zeigt der Kalender.</p>
+  <div class="consent-card" id="bookConsent">
+    <h2>Buchungskalender laden</h2>
+    <p>Der Kalender wird von <strong>${prov}</strong>${BOOKING.company ? ` (${esc(BOOKING.company)})` : ''} betrieben. Beim Laden wird Ihre IP-Adresse an den Anbieter übertragen; Ihre Buchungsangaben verarbeitet der Anbieter in unserem Auftrag. Bitte tragen Sie <strong>keine Diagnosen oder Krankheitsangaben</strong> ein. Details: <a href="datenschutz.html#terminbuchung">Datenschutzerklärung</a>.</p>
+    <div class="btn-row"><button class="btn btn-primary" type="button" id="bookLoad" aria-controls="bookFrame">${ico('cal')}Kalender laden und Termin wählen</button></div>
+  </div>
+  <div class="book-frame" id="bookFrame" data-src="${esc(BOOKING.embed)}" data-provider="${prov}" hidden></div>
+  <p class="hint">Der Kalender funktioniert nicht? <a href="${esc(BOOKING.embed)}" target="_blank" rel="noopener noreferrer">Direkt bei ${prov} öffnen</a> oder rufen Sie uns an: <a href="tel:${BUSINESS.phoneHref}">${BUSINESS.phone}</a>.</p>
+</div>`;
+}
+
+function bookPrivacy() {
+  if (!live) return '';
+  const prov = esc(BOOKING.provider), co = BOOKING.company ? ` (${esc(BOOKING.company)})` : '';
+  const link = BOOKING.privacy ? ` Dessen Datenschutzhinweise finden Sie unter <a href="${esc(BOOKING.privacy)}" target="_blank" rel="noopener noreferrer">${esc(BOOKING.privacy)}</a>.` : '';
+  return `<h2 id="terminbuchung">4a. Online-Terminbuchung</h2>
+<p>Für die Online-Terminbuchung nutzen wir <strong>${prov}</strong>${co} als Auftragsverarbeiter (Art. 28 DSGVO; Auftragsverarbeitungsvertrag nach Art. 28 DSGVO).${link}</p>
+<p>${emb ? 'Der Buchungskalender wird <strong>erst geladen, nachdem Sie auf „Kalender laden“ geklickt haben</strong> (Einwilligung nach § 25 Abs. 1 TDDDG, Art. 6 Abs. 1 lit. a DSGVO für den Abruf; die Verarbeitung Ihrer Buchungsangaben beruht auf Art. 6 Abs. 1 lit. b DSGVO).' : 'Beim Klick auf „Online-Termin buchen“ erhalten Sie zunächst einen Hinweis; erst nach Ihrer Bestätigung werden Sie zum Anbieter weitergeleitet.'} Beim Laden wird Ihre IP-Adresse an den Anbieter übertragen. Bei der Buchung werden die von Ihnen eingegebenen Daten (Name, Telefonnummer, ggf. E-Mail, gewählte Terminart und -zeit) verarbeitet. <strong>Bitte machen Sie keine Angaben zu Diagnosen oder Krankheiten.</strong> Wir speichern und löschen die Buchungsdaten nach Erledigung bzw. gesetzlichen Fristen. Diese Website setzt selbst keine Cookies; ob der Anbieter innerhalb seines Moduls Cookies oder lokale Speicher einsetzt, richtet sich nach dessen Hinweisen.</p>`;
+}
+
 export function build() {
   rmSync(DIST, { recursive: true, force: true });
   mkdirSync(DIST, { recursive: true });
   const files = readdirSync(join(ROOT, 'src/pages')).filter((f) => f.endsWith('.html'));
   const urls = [];
   for (const f of files) {
-    const [meta, body] = parsePage(readFileSync(join(ROOT, 'src/pages', f), 'utf8'));
-    const withIcons = body.replaceAll('{{icon:phone}}', ico('phone')).replaceAll('{{icon:cal}}', ico('cal')).replaceAll('{{bookHref}}', book.href).replaceAll('{{bookAttrs}}', book.attrs).replaceAll('{{bookLabel}}', book.label).replaceAll('{{art:hero}}', heroArt()).replace(/\{\{i:([a-z]+)\}\}/g, (_, n) => ico(n))
+    const [meta, body0] = parsePage(readFileSync(join(ROOT, 'src/pages', f), 'utf8'));
+    let body = body0;
+    if (f === 'termin-buchen.html') {
+      meta.noindex = !emb; // ohne aktive Buchung keine Indexierung
+      if (emb) meta.csp = `default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-src ${new URL(BOOKING.embed).origin}; base-uri 'self'; form-action 'self'`;
+      body = body.replace('{{bookStage}}', bookStage());
+    }
+    body = body.replace('{{bookPrivacy}}', bookPrivacy()).replace('{{bookNote2}}', emb ? ` Eine Ausnahme ist die <strong>optionale Online-Terminbuchung</strong>: Sie wird erst geladen, nachdem Sie ausdrücklich zugestimmt haben (siehe Abschnitt 4a).` : '');
+    const withIcons = body.replaceAll('{{icon:phone}}', ico('phone')).replaceAll('{{icon:cal}}', ico('cal')).replaceAll('{{bookBlock}}', bookBlock).replaceAll('{{bookHref}}', book.href).replaceAll('{{bookAttrs}}', book.attrs).replaceAll('{{bookLabel}}', book.label).replaceAll('{{art:hero}}', heroArt()).replace(/\{\{i:([a-z]+)\}\}/g, (_, n) => ico(n))
       .replaceAll('{{phone}}', BUSINESS.phone).replaceAll('{{phoneHref}}', BUSINESS.phoneHref)
       .replaceAll('{{email}}', BUSINESS.email).replaceAll('{{art:spine}}', spine()).replaceAll('{{art:routes}}', routes()).replaceAll('{{art:waves}}', waves());
     writeFileSync(join(DIST, f), page(f, meta, withIcons));

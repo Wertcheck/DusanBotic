@@ -23,7 +23,7 @@ export function spine() {
 
 /** Wege: Linien, die aus allen Richtungen zu einem Punkt (Praxis/Patient) laufen – Sinnbild Hausbesuche. */
 export function routes() {
-  let p = '';
+  let p = '<path class="blob" d="M300 14C440 6 580 80 584 200c4 100-110 176-270 176C170 376 20 320 16 200 12 100 150 22 300 14Z" fill="var(--sage)" stroke="none"/>';
   const cx = 300, cy = 190;
   const ends = [[20, 30], [150, 8], [420, 14], [585, 60], [590, 190], [575, 330], [430, 372], [250, 378], [70, 350], [12, 215], [30, 120]];
   ends.forEach(([x, y], i) => {
@@ -32,7 +32,7 @@ export function routes() {
     p += `<circle cx="${x}" cy="${y}" r="3.5" fill="currentColor" stroke="none"/>`;
   });
   p += `<circle pathLength="1" cx="${cx}" cy="${cy}" r="34" class="accent"/><circle pathLength="1" cx="${cx}" cy="${cy}" r="62" stroke-dasharray="2 7" style="stroke-dashoffset:0"/>`;
-  p += `<path class="accent" pathLength="1" d="M${cx - 12} ${cy + 8}V${cy - 6}l12-10 12 10v14z"/>`;
+  p += `<g transform="translate(${cx} ${cy}) scale(1.5) translate(${-cx} ${-cy})"><path class="accent" stroke-width="2" d="M${cx - 12} ${cy + 8}V${cy - 6}l12-10 12 10v14z"/></g>`;
   return `<svg class="art" viewBox="0 0 600 390" fill="none" stroke="currentColor" stroke-width="1.5" role="img" aria-label="Linien, die aus allen Richtungen zu einem Haus führen – Hausbesuche in ganz Berlin" data-draw>${p}</svg>`;
 }
 

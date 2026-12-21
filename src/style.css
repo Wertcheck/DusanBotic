@@ -496,3 +496,19 @@ section[id],.finder input,.finder-out{scroll-margin-top:calc(var(--header-h,72px
   .band-track{width:auto;flex-wrap:wrap;justify-content:center;white-space:normal;gap:8px 28px;font-size:clamp(1.8rem,5vw,3rem);padding:0 20px}
   .band-track>*:nth-last-child(-n+6){display:none}
 }
+.book-block{margin:0 0 28px;padding:0 0 24px;border-bottom:1px solid var(--rule)}.book-block .btn{margin:10px 0 8px}
+.art .blob{stroke-dasharray:none!important;stroke-dashoffset:0!important;animation:none!important}
+
+/* Eingebettete Buchung */
+.book-steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);margin:0 0 20px;padding:0;list-style:none}
+.book-steps li{padding:16px 16px 0 0;font-weight:600;line-height:1.35}
+.book-steps li:not(:first-child){padding-left:16px;border-left:1px solid var(--rule)}
+.book-steps .n{display:block;font-family:'Instrument Serif',serif;font-size:1.6rem;color:var(--clay);margin-bottom:4px;font-weight:400}
+.consent-card{margin:28px 0;padding:clamp(22px,4vw,40px);background:var(--bone);border-left:4px solid var(--clay)}
+.consent-card h2{font-size:clamp(1.8rem,3vw,2.4rem);margin-bottom:.4em}
+.consent-card p{max-width:62ch}
+.book-frame{margin:28px 0}
+.book-frame[hidden],.consent-card[hidden]{display:none}
+.book-frame iframe{width:100%;min-height:min(900px,150vh);border:1px solid var(--ink);border-radius:4px;background:#fff;display:block}
+.stage-off{max-width:62ch}
+@media (max-width:700px){.book-steps{grid-template-columns:1fr 1fr}.book-steps li:nth-child(3){padding-left:0;border-left:0}.book-steps li{padding-bottom:14px}.book-frame iframe{min-height:80vh}}
