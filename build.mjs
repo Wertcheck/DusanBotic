@@ -220,6 +220,15 @@ function bookStage() {
 </div>`;
 }
 
+// Hosting-Angabe der Datenschutzerklärung (HOSTING=github [Standard] | render). Bei Betreiberwechsel Text rechtlich prüfen!
+function hostingBlock() {
+  const tail = ' Beim Aufruf der Seiten verarbeitet der Hosting-Anbieter technisch notwendige Verbindungsdaten (insbesondere IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browsertyp), um die Seiten auszuliefern und die Sicherheit zu gewährleisten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren und stabilen Bereitstellung der Website).';
+  if ((process.env.HOSTING || 'github') === 'render') {
+    const co = esc(process.env.HOSTING_COMPANY || 'Render Services, Inc., 525 Brannan Street, Suite 300, San Francisco, CA 94107, USA'); const reg = esc(process.env.HOSTING_REGION || '');
+    return `<p>Die Website${BOOKING.api ? ' und das Buchungssystem werden' : ' wird'} über den Hosting-Anbieter <strong>Render</strong> bereitgestellt (Anbieter: ${co})${reg ? `; Serverstandort: ${reg}` : ''}. Mit dem Anbieter besteht ein Vertrag zur Auftragsverarbeitung nach Art. 28 DSGVO.${tail} Eine Übermittlung in Drittländer richtet sich nach den Garantien dieses Vertrags (z. B. EU-Standardvertragsklauseln bzw. EU-US Data Privacy Framework). Wir haben keinen Zugriff auf die Logdaten des Anbieters; die Speicherdauer bestimmt der Anbieter.</p>`;
+  }
+  return `<p>Die Website wird über <strong>GitHub Pages</strong> bereitgestellt (Anbieter: GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA, ein Unternehmen der Microsoft-Gruppe).${tail} Eine Übermittlung in die USA kann nicht ausgeschlossen werden; der Anbieter ist nach unserem Kenntnisstand unter dem EU-US Data Privacy Framework zertifiziert. Wir haben keinen Zugriff auf diese Logdaten; die Speicherdauer bestimmt der Hosting-Anbieter. Sollte die Website künftig bei einem anderen Anbieter gehostet werden, passen wir diese Erklärung an.</p>`;
+}
 function bookPrivacy() {
   if (!live) return '';
   if (nat) return `<h2 id="terminbuchung">4a. Online-Terminbuchung</h2>
@@ -247,7 +256,7 @@ export function build() {
       body = body.replace('{{bookStage}}', bookStage());
     }
     if (f === 'admin.html') { meta.scripts = ['admin.js']; if (nat) meta.csp = `default-src 'self'; connect-src ${new URL(BOOKING.api).origin}; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'self'; form-action 'self'`; body = body.replace('{{adminStage}}', nat ? `<div id="adminApp" data-api="${esc(BOOKING.api)}"></div>` : '<p class="lead">Die Verwaltung ist nur mit angebundenem Buchungs-Backend verfügbar.</p>'); }
-    body = body.replace('{{bookPrivacy}}', bookPrivacy()).replace('{{bookNote2}}', emb ? ` Eine Ausnahme ist die <strong>optionale Online-Terminbuchung</strong>: Sie wird erst geladen, nachdem Sie ausdrücklich zugestimmt haben (siehe Abschnitt 4a).` : '');
+    body = body.replace('{{hostingBlock}}', hostingBlock()).replace('{{bookPrivacy}}', bookPrivacy()).replace('{{bookNote2}}', emb ? ` Eine Ausnahme ist die <strong>optionale Online-Terminbuchung</strong>: Sie wird erst geladen, nachdem Sie ausdrücklich zugestimmt haben (siehe Abschnitt 4a).` : '');
     const withIcons = body.replaceAll('{{icon:phone}}', ico('phone')).replaceAll('{{icon:cal}}', ico('cal')).replaceAll('{{bookBlock}}', bookBlock).replaceAll('{{bookHref}}', book.href).replaceAll('{{bookAttrs}}', book.attrs).replaceAll('{{bookLabel}}', book.label).replaceAll('{{art:hero}}', heroArt()).replace(/\{\{i:([a-z]+)\}\}/g, (_, n) => ico(n)).replace(/\{\{photo:([a-z]+)\|([^|}]+)\|([^}]+)\}\}/g, (_, n, a, c) => photo(n, a, c))
       .replaceAll('{{phone}}', BUSINESS.phone).replaceAll('{{phoneHref}}', BUSINESS.phoneHref)
       .replaceAll('{{email}}', BUSINESS.email).replaceAll('{{art:spine}}', spine()).replaceAll('{{art:routes}}', routes()).replaceAll('{{art:waves}}', waves());

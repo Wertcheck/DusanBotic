@@ -1,5 +1,7 @@
 # Eigenes Buchungs-Backend (`server/`)
 
+> **Deployment-Anleitung (Render, Schritt für Schritt): `DEPLOYMENT.md` im Projektstamm.** Datenschutz/AVV: `docs/DATENSCHUTZ_AVV.md`. Variablen: `.env.example`.
+
 Statt eines fremden Buchungsdienstes betreibt die Praxis ein kleines **eigenes Backend** (Node ≥ 22, **keine Abhängigkeiten**, SQLite). Die statische Website (GitHub Pages) spricht über HTTPS mit dieser API. Es ist **keine Kalenderlogik im Browser**: Verfügbarkeit, Reservierung und Doppelbuchungsschutz passieren ausschließlich serverseitig in einer Datenbanktransaktion.
 
 ## Warum diese Lösung

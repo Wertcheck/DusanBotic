@@ -1,0 +1,81 @@
+# Render Blueprint: Website (statisch) + Buchungs-Backend (Docker + dauerhafter Datenträger).
+# Anleitung: DEPLOYMENT.md. Alle Werte mit "sync: false" werden beim ersten Anlegen im Dashboard abgefragt (keine Geheimnisse in dieser Datei!).
+# ACHTUNG KOSTEN: Der Backend-Dienst benötigt Plan "starter" (kostenpflichtig) wegen des dauerhaften Datenträgers – aktuelle Preise bei Render prüfen.
+services:
+  - type: web
+    name: praxis-buchung-api
+    runtime: docker
+    dockerfilePath: ./server/Dockerfile
+    dockerContext: .
+    region: frankfurt            # EU-Region (Datenschutz)
+    plan: starter                # Datenträger gibt es nur bei bezahlten Plänen
+    healthCheckPath: /api/health
+    autoDeploy: false            # Deployments nur manuell auslösen
+    disk:
+      name: buchung-daten
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: ADMIN_TOKEN
+        generateValue: true      # zufällig; im Dashboard unter "Environment" einsehbar (Verwaltungs-Login)
+      - key: ALLOW_ORIGIN
+        sync: false              # z. B. https://www.ihre-domain.de
+      - key: SITE_URL
+        sync: false              # z. B. https://www.ihre-domain.de
+      - key: MAIL_MODE
+        value: smtp
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: SMTP_FROM
+        sync: false
+      - key: TRUST_PROXY
+        value: "1"
+      - key: TRUST_PROXY_HOPS
+        value: "1"
+
+  - type: web
+    name: praxis-website
+    runtime: static               # Static Sites werden über das Render-CDN ausgeliefert (keine Region wählbar)
+    buildCommand: node build.mjs
+    staticPublishPath: dist
+    autoDeployTrigger: off       # nur manuell deployen
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: HOSTING
+        value: render
+      - key: HOSTING_REGION
+        value: "Buchungssystem: Frankfurt (Deutschland); statische Seiten über das Render-CDN"
+      - key: SITE_URL
+        sync: false              # exakt die öffentliche URL der Website, ohne Slash am Ende
+      - key: BOOKING_API_URL
+        sync: false              # öffentliche https-URL des Backends, ohne Slash am Ende
+      - key: BOOKING_PROVIDER_COMPANY
+        sync: false              # z. B. Render Services, Inc.
+      - key: BOOKING_AVV_CONFIRMED
+        sync: false              # "yes" erst nach Abschluss aller AVV
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=(), payment=()
+      - path: /*
+        name: Strict-Transport-Security
+        value: max-age=31536000
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable

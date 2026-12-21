@@ -1,0 +1,12 @@
+.git
+dist
+node_modules
+shots
+export
+tests
+docs
+assets
+src
+data
+backups
+.env

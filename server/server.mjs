@@ -9,6 +9,12 @@ const sha = (s) => createHash('sha256').update(s).digest('hex');
 const safeEq = (a, b) => { const x = Buffer.from(sha(a)), y = Buffer.from(sha(b)); return timingSafeEqual(x, y); };
 const MIN = 60000;
 
+/** Client-IP für das Rate-Limit. Hinter Proxy (TRUST_PROXY=1) zählt der n-te Eintrag von RECHTS in X-Forwarded-For (n = TRUST_PROXY_HOPS, Standard 1),
+ *  weil linke Einträge vom Client gefälscht sein können. */
+export function clientIp(req, env) {
+  if (env.TRUST_PROXY === '1') { const parts = String(req.headers['x-forwarded-for'] || '').split(',').map((x) => x.trim()).filter(Boolean); const hops = Math.max(1, +(env.TRUST_PROXY_HOPS || 1)); const ip = parts[parts.length - hops]; if (ip) return ip; }
+  return req.socket.remoteAddress || '';
+}
 export function createServer(env = process.env) {
   const cfg = JSON.parse(readFileSync(env.CONFIG_FILE || join(here, 'practice-config.json'), 'utf8'));
   const db = openDb(env.DB_FILE || join(here, '../data/bookings.sqlite'));
@@ -119,7 +125,7 @@ export function createServer(env = process.env) {
   };
 
   const server = http.createServer(async (req, res) => {
-    const url = new URL(req.url, 'http://x'); const ip = (env.TRUST_PROXY === '1' ? String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() : '') || req.socket.remoteAddress || '';
+    const url = new URL(req.url, 'http://x'); const ip = clientIp(req, env);
     const cors = origin && req.headers.origin === origin ? { 'access-control-allow-origin': origin, vary: 'Origin', 'access-control-allow-headers': 'content-type, authorization', 'access-control-allow-methods': 'GET, POST, OPTIONS' } : {};
     if (req.method === 'OPTIONS') { res.writeHead(204, cors); return res.end(); }
     if (origin && req.headers.origin && req.headers.origin !== origin) return json(res, 403, { error: 'Origin nicht erlaubt.' });
@@ -141,4 +147,6 @@ export function createServer(env = process.env) {
 if (import.meta.url === `file://${process.argv[1]}`) {
   const s = createServer(); const port = +(process.env.PORT || 8787);
   s.listen(port, process.env.HOST || '127.0.0.1', () => console.log(`Buchungs-Backend läuft auf Port ${port}`));
+  const stop = () => { s.close(() => { try { s.db.close(); } catch {} process.exit(0); }); setTimeout(() => process.exit(0), 8000).unref(); };
+  process.on('SIGTERM', stop); process.on('SIGINT', stop);
 }

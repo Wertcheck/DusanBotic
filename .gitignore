@@ -1,3 +1,9 @@
 dist/
 shots/
 node_modules/
+.env
+.env.*
+!.env.example
+export/
+data/
+backups/
