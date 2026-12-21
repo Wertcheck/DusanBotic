@@ -48,6 +48,7 @@ const ratio = (a, b) => { const [l1, l2] = [lum(a), lum(b)].sort((x, y) => y - x
   await cdp.send('Network.enable'); await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: 1.6 * 1024 * 1024 / 8, uploadThroughput: 750 * 1024 / 8 });
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
   await pg.goto(BASE + '/index.html', { waitUntil: 'load' });
+  await pg.waitForFunction(() => performance.getEntriesByName('first-contentful-paint').length > 0, null, { timeout: 5000 }).catch(() => {});
   const nav = await pg.evaluate(() => { const n = performance.getEntriesByType('navigation')[0]; const fcp = performance.getEntriesByName('first-contentful-paint')[0]; return { load: Math.round(n.loadEventEnd), fcp: Math.round(fcp ? fcp.startTime : -1) }; });
   ok('08 Mobil (Slow-4G, CPU 4x): FCP < 2000 ms', nav.fcp > 0 && nav.fcp < 2000, `FCP ${nav.fcp} ms, load ${nav.load} ms`);
   ok('08 Mobil (Slow-4G, CPU 4x): Load < 2000 ms', nav.load < 2000, `${nav.load} ms`);
@@ -148,6 +149,19 @@ const ratio = (a, b) => { const [l1, l2] = [lum(a), lum(b)].sort((x, y) => y - x
     const gr = await p.evaluate(() => [...document.styleSheets].flatMap((s) => [...s.cssRules]).some((r) => /gradient/i.test(r.cssText)));
     ok('03 Keine CSS-Verläufe', !gr);
     await c.close(); }
+  // ---- Bilder & Hero-Stichpunkte
+  {
+    const pg2 = await b.newPage({ viewport: { width: 390, height: 844 } });
+    for (const u of ['/index.html', '/leistungen.html']) {
+      await pg2.goto(BASE + u); await pg2.evaluate(() => document.querySelectorAll('img[loading=lazy]').forEach((i) => (i.loading = 'eager'))); await pg2.waitForTimeout(1200);
+      const r = await pg2.evaluate(() => [...document.querySelectorAll('.shot img')].map((i) => ({ alt: (i.alt || '').length, ok: i.complete && i.naturalWidth > 0, wh: !!(i.width && i.height), cap: !!i.closest('figure').querySelector('figcaption'), ov: document.documentElement.scrollWidth > innerWidth })));
+      ok('09 Fotos ' + u + ': geladen, Alt-Text, Maße, Bildunterschrift, kein Overflow', r.length > 0 && r.every((x) => x.ok && x.alt > 20 && x.wh && x.cap && !x.ov), r.length + ' Fotos');
+    }
+    await pg2.goto(BASE + '/index.html'); await pg2.waitForTimeout(1500);
+    const hp = await pg2.evaluate(() => { const l = [...document.querySelectorAll('.hero-points li')]; const h1 = document.querySelector('.hero h1').getBoundingClientRect(); return { n: l.length, below: l[0] && l[0].getBoundingClientRect().top >= h1.bottom - 4, lead: !!document.querySelector('.hero-copy .lead'), cta: document.querySelector('.hero .btn-primary').getBoundingClientRect().bottom < innerHeight }; });
+    ok('09 Hero: 4 kurze Stichpunkte direkt unter der Überschrift, kein Fließtext, CTA im ersten Screen', hp.n === 4 && hp.below && !hp.lead && hp.cta, JSON.stringify(hp));
+    await pg2.close();
+  }
   await b.close();
 
   const w = Math.max(...res.map((r) => r.name.length));

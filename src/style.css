@@ -585,3 +585,20 @@ section[id],.finder input,.finder-out{scroll-margin-top:calc(var(--header-h,72px
 }
 .table-wrap{overflow-x:auto}.admin-table{width:100%;border-collapse:collapse}.admin-table th,.admin-table td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}.admin-table tr.x{opacity:.5}
 .admin-blocks{list-style:none;padding:0;margin:0 0 24px}.admin-blocks li{padding:10px 0;border-bottom:1px solid var(--rule)}
+
+/* Hero-Stichpunkte: ruhig, ohne Icons; Strich statt Punkt */
+.hero-points{list-style:none;margin:clamp(20px,2.6vw,30px) 0 0;padding:0;max-width:33em;display:grid;gap:.55em}
+.hero-points li{position:relative;padding-left:1.7em;font-size:clamp(1rem,1.25vw,1.0625rem);line-height:1.5;font-weight:500;color:var(--muted)}
+.hero-points li::before{content:"";position:absolute;left:0;top:.82em;width:1em;height:1.5px;background:var(--clay)}
+.hero-points b{color:var(--ink);font-weight:700}
+.hero-points+.btn-row{margin-top:clamp(24px,3vw,34px)}
+/* Fotos: eigener Rahmen, Bogen-Anschnitt, ruhige Bildunterschrift */
+.shot{margin:0;position:relative}
+.shot img{display:block;width:100%;height:auto;border-radius:6px 6px 120px 6px;background:var(--bone)}
+.shot figcaption{margin-top:.7rem;font-size:.86rem;line-height:1.45;color:var(--muted);padding-left:1.1em;border-left:2px solid var(--clay)}
+.shot-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(20px,3vw,40px);margin:0 0 clamp(32px,4vw,56px);align-items:start}
+.shot-row .shot-taping img{aspect-ratio:4/3;object-fit:cover;object-position:60% 55%}
+.shot-row .shot-taping:nth-child(even) img,.shot-row .shot:nth-child(even) img{border-radius:6px 6px 6px 120px}
+.section-bone .shot img{background:var(--sage)}
+@media (max-width:640px){.shot img{border-radius:4px 4px 64px 4px}.shot-row .shot:nth-child(even) img{border-radius:4px 4px 4px 64px}}
+.shot-row:has(>.shot:only-child){grid-template-columns:minmax(0,720px)}

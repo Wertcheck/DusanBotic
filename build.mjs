@@ -37,6 +37,12 @@ const emb = !nat && !!BOOKING.embed;
 // Sicherung: Eine Buchung mit Patientendaten darf nur live gehen, wenn der AVV mit dem Anbieter geschlossen ist.
 if ((nat || emb || BOOKING.url) && process.env.BOOKING_AVV_CONFIRMED !== 'yes') throw new Error('Buchung aktiv, aber BOOKING_AVV_CONFIRMED=yes fehlt: Auftragsverarbeitungsvertrag mit dem Anbieter zuerst abschließen (docs/BOOKING.md).');
 const ext = !nat && !emb && !!BOOKING.url;
+const PHOTO = { krankengymnastik: [2133, 1600], taping: [1280, 1600], seniorengymnastik: [2136, 1602], uebungsbaender: [2400, 1600] };
+const photo = (name, alt, cap) => {
+  if (!PHOTO[name]) throw new Error('Unbekanntes Foto ' + name); const [w, h] = PHOTO[name];
+  const sizes = [480, 800, 1200].map((x) => `assets/photos/${name}-${x}.webp ${x}w`).join(', ');
+  return `<figure class="shot shot-${name}"><img src="assets/photos/${name}-800.webp" srcset="${sizes}" sizes="(max-width:700px) 92vw, 560px" width="800" height="${Math.round(800 * h / w)}" alt="${esc(alt)}" loading="lazy" decoding="async"><figcaption>${esc(cap)}</figcaption></figure>`;
+};
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const book = {
   href: nat || emb ? 'termin-buchen.html' : ext ? BOOKING.url : 'kontakt.html#termin',
@@ -242,7 +248,7 @@ export function build() {
     }
     if (f === 'admin.html') { meta.scripts = ['admin.js']; if (nat) meta.csp = `default-src 'self'; connect-src ${new URL(BOOKING.api).origin}; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'self'; form-action 'self'`; body = body.replace('{{adminStage}}', nat ? `<div id="adminApp" data-api="${esc(BOOKING.api)}"></div>` : '<p class="lead">Die Verwaltung ist nur mit angebundenem Buchungs-Backend verfügbar.</p>'); }
     body = body.replace('{{bookPrivacy}}', bookPrivacy()).replace('{{bookNote2}}', emb ? ` Eine Ausnahme ist die <strong>optionale Online-Terminbuchung</strong>: Sie wird erst geladen, nachdem Sie ausdrücklich zugestimmt haben (siehe Abschnitt 4a).` : '');
-    const withIcons = body.replaceAll('{{icon:phone}}', ico('phone')).replaceAll('{{icon:cal}}', ico('cal')).replaceAll('{{bookBlock}}', bookBlock).replaceAll('{{bookHref}}', book.href).replaceAll('{{bookAttrs}}', book.attrs).replaceAll('{{bookLabel}}', book.label).replaceAll('{{art:hero}}', heroArt()).replace(/\{\{i:([a-z]+)\}\}/g, (_, n) => ico(n))
+    const withIcons = body.replaceAll('{{icon:phone}}', ico('phone')).replaceAll('{{icon:cal}}', ico('cal')).replaceAll('{{bookBlock}}', bookBlock).replaceAll('{{bookHref}}', book.href).replaceAll('{{bookAttrs}}', book.attrs).replaceAll('{{bookLabel}}', book.label).replaceAll('{{art:hero}}', heroArt()).replace(/\{\{i:([a-z]+)\}\}/g, (_, n) => ico(n)).replace(/\{\{photo:([a-z]+)\|([^|}]+)\|([^}]+)\}\}/g, (_, n, a, c) => photo(n, a, c))
       .replaceAll('{{phone}}', BUSINESS.phone).replaceAll('{{phoneHref}}', BUSINESS.phoneHref)
       .replaceAll('{{email}}', BUSINESS.email).replaceAll('{{art:spine}}', spine()).replaceAll('{{art:routes}}', routes()).replaceAll('{{art:waves}}', waves());
     writeFileSync(join(DIST, f), page(f, meta, withIcons));
